@@ -1,0 +1,14 @@
+# EXAMPLE for guidance only (illustrative figure; see ../input_data/input_data_example.yml).
+# Do not edit: fill in the template instead.
+
+datasets:
+  - id: cmip6_tas_anomaly_by_model
+    name: CMIP6 annual temperature anomaly for each model, on a common 1x1 degree grid
+    derived_from: [cmip6_historical_tas]
+    script: fig99_02/code/prepare_cmip6.py
+    license: CC-BY-4.0
+    doi_or_url: ""       # to be added once deposited
+    description: Annual mean anomaly, regridded to a common grid, degrees C, 1850-2014
+    parameters:
+      baseline: 1850-1900
+      regridding: conservative

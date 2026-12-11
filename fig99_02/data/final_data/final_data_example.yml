@@ -1,0 +1,25 @@
+# EXAMPLE for guidance only (illustrative figure; see ../input_data/input_data_example.yml).
+# Do not edit: fill in the template instead.
+
+datasets:
+  - id: fig99_02_observations
+    name: Observed annual global mean temperature anomaly
+    derived_from: [hadcrut5]
+    script: fig99_02/code/plot_figure.py
+    license: OGL-UK-3.0
+    doi_or_url: ""       # to be added once deposited
+    panel: a (black line)
+    description: Annual mean, degrees C, 1850-2014
+    parameters:
+      baseline: 1850-1900
+
+  - id: fig99_02_cmip6_mean
+    name: CMIP6 multi-model mean temperature anomaly
+    derived_from: [cmip6_tas_anomaly_by_model]
+    script: fig99_02/code/plot_figure.py
+    license: CC-BY-4.0
+    doi_or_url: ""       # to be added once deposited
+    panel: a (red line)
+    description: Area-weighted annual global mean per model, then unweighted mean of the three models; degrees C, 1850-2014
+    parameters:
+      baseline: 1850-1900

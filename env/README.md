@@ -10,3 +10,7 @@ Recommended configuration files include, but are not limited to:
 - **Other tools:** Any additional configuration files required for reproducible builds
 
 For an overview of commonly supported configuration files for reproducible builds, see the [repo2docker documentation](https://repo2docker.readthedocs.io/en/latest/configuration/#config-files).
+
+An example Python environment is provided in [`environment.yml`](./environment.yml). Replace its packages with those your figures need.
+
+**Pinning package versions** (e.g., `xarray=2025.1.2` or a lock file) is recommended, so that results can be reproduced in the long term.

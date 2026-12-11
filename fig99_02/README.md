@@ -11,11 +11,12 @@ Figure X.X  From the IPCC Working Group I Contribution to the Seventh Assessment
 - [Contents](#contents)
 - [Published figure](#published-figure)
 - [Description](#description)
+- [Data and code](#data-and-code)
 - [Installation](#installation)
 - [Expected output path](#expected-output-path)
 - [How to cite](#how-to-cite) 
-  - [Figure Citation](#figure-citation)
   - [Repository Citation](#repository-citation)
+  - [Figure Citation](#figure-citation)
 - [License](#license)
 - [Disclaimer](#disclaimer)
 
@@ -48,6 +49,19 @@ Write a clear, concise, and self-contained description of the figure:
 - Any important features or highlights?
 
 
+## Data and code
+
+Describe the data and code used to produce the figure:
+
+- **Data:** the metadata of the datasets used are in [`data/`](./data/) (`input_data/`, `intermediate_data/` and `final_data/`).
+- **Code:** the scripts are in [`code/`](./code/). State which script to run to produce the figure.
+
+If the figure shares data or code with other figures:
+
+- **Shared data:** link to the corresponding folder in [`data/`](../data/) at the repository root, and reference the shared datasets in `data/input_data/input_data.yml` instead of duplicating their metadata.
+- **Shared code:** indicate which code in [`src/`](../src/) is used, and which script in `code/` calls it with the settings of this figure.
+
+
 ## Installation
 
 example:
@@ -62,9 +76,9 @@ cd YOUR_REPO
 2. Create the environment
 
 ```bash
-conda env create -f environment.yml
+conda env create -f env/environment.yml
 ```
-This will create a new conda environment with the name defined in the environment.yml file (e.g., ipcc-fig-env).
+This will create a new conda environment with the name defined in the `env/environment.yml` file (e.g., ipcc-fig-env).
 
 3. Activate the environment
 
@@ -94,11 +108,13 @@ example:
 If you use this repository or any of its contents in your work, please cite it appropriately.
 
 ### Repository Citation
-This repository includes a `CITATION.cff` file for citation. You can generate a citation in your preferred format using:
+To cite the repository, use the [`CITATION.cff`](../CITATION.cff) file at the repository root. You can generate a citation in your preferred format by running the following command from the repository root:
 
 ```bash
 cffconvert --format bibtex
 ```
+
+The [`CITATION.cff`](./CITATION.cff) file in this folder records the authorship of this figure only.
 
 ### Figure Citation
 If you use Figure <figure number eg 3.4> from the IPCC report, please cite it as:
@@ -139,7 +155,9 @@ Please note that figures generated with the code in this repository may differ f
 
 - Image output paths match the real output
 
-- At least one scientific source listed
+- Metadata files in `data/` completed
+
+- `CITATION.cff` in this folder updated
 
 - Figure and repository citation are accurate
 
