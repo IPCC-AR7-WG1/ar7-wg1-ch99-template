@@ -1,0 +1,56 @@
+# Repository-level citation metadata (REQUIRED).
+# Zenodo and GitHub ("Cite this repository") read citation metadata ONLY from
+# this file at the repository root. Figure-level CITATION.cff files are kept
+# for figure authorship but are ignored when a release is archived in Zenodo.
+#
+# Who edits what:
+#   - Section A: chapter team. Replace the placeholders and keep them up to date.
+#   - Section B: TSU. Do not edit; completed by the TSU when the repository is
+#     created and when a release is made.
+
+cff-version: 1.2.0 # CFF specification version: do not change
+message: "If you use this repository, please cite it using the following metadata."
+type: software
+
+# ---------------------------------------------------------------------------
+# A. Chapter team
+# ---------------------------------------------------------------------------
+
+# Replace XX with the chapter number
+title: "IPCC AR7 WGI Chapter XX: code and metadata for the chapter figures"
+
+# Replace with a brief description of the repository
+abstract: >-
+  Code, computational environment and metadata needed to reproduce the figures
+  of Chapter XX of the IPCC Seventh Assessment Report, Working Group I. Figure
+  images and large datasets are not included; see the README of each figure
+  folder for the published figure and the data sources.
+
+# Replace with the authors of the repository (one entry per person)
+authors:
+  - family-names: "Surname1"
+    given-names: "Given Name1"
+    affiliation: "Institution, Country"
+    orcid: "https://orcid.org/0000-0002-1825-0097" # example ORCID: replace
+  - family-names: "Surname2"
+    given-names: "Given Name2"
+    affiliation: "Institution, Country" # orcid is optional but recommended
+
+license: "Apache-2.0" # SPDX identifier; must match the root LICENSE file
+
+keywords:
+  - IPCC
+  - AR7
+  - WGI
+  - climate change
+  - figures
+  - reproducibility
+
+# ---------------------------------------------------------------------------
+# B. TSU (do not edit)
+# ---------------------------------------------------------------------------
+
+repository-code: "https://github.com/IPCC-AR7-WG1/ar7-wg1-ch99-template" # set when the repository is created
+version: "1.0.0" # set at release (matches the Git tag)
+date-released: 2026-12-10 # set at release (YYYY-MM-DD)
+doi: "10.5281/zenodo.1234567" # concept DOI, added after the first release

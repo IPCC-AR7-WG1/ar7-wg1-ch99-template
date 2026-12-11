@@ -1,24 +1,13 @@
-# ================================
-# Data Source Metadata Template
-# ================================
+# Intermediate data metadata
+# Location: figXX_YY/data/intermediate_data/intermediate_data.yml
 
-# NOTE:Please do NOT place large dataset files inside the ./data folder of this repository. 
-# GitHub enforces strict file size and repository volume limits, and committing large files may cause push failures or repository issues.
-# ./data is intended to manage dataset metadata and access information, not to store large raw data files.
-
-dataset:
-  name: ""                     # Short, descriptive dataset name
-  license: ""                  # e.g. CC-BY-4.0, MIT, proprietary
-
-access:
-  access_links:
-    download_url: ""           # Link to long-term storage place
-    documentation: ""          # Link to docs or README
-  
-  other:
-    organization: ""           # Organization or individual providing data
-    system: ""                 # System/platform where data originated
-    data_owner_contact: ""     # Email or team name
-
-notes:
-  additional_comments: ""
+datasets:
+  - id: ""               # [Required] Short unique name
+    name: ""             # [Required] Descriptive name
+    derived_from: []     # [Required] ids of the source datasets, e.g. [hadcrut5, cmip6_historical_tas]
+    script: ""           # [Required] Script that produces the data (path from the repository root)
+    license: ""          # [Required] Must be compatible with the licenses of the source datasets
+    doi_or_url: ""       # [Required once the data are deposited] DOI (preferred) or link
+    description: ""      # [Recommended] Variables, units, period and main processing steps
+    parameters: {}       # [Recommended] Choices specific to this figure (baseline, thresholds, smoothing, ...)
+    contact: ""          # [Recommended] Chapter team contact (not a personal email)

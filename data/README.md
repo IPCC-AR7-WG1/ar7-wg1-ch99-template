@@ -4,10 +4,10 @@ This folder is used **only** when multiple figures share the same dataset or pre
 
 Please create a subfolder for each multi-figure case using the following naming convention:
 
-**figsXX_YY_HH_KK_etc**
+**figsXX_YY_KK_HH**
 
 - XX: chapter number
-- YY, HH, KK, etc: figure numbers
+- YY, KK, HH, etc.: figure numbers (add or remove as needed)
 
 If a figure uses its own independent dataset or preprocessing, all data relevant information should be documented within each figure’s folder instead.
 

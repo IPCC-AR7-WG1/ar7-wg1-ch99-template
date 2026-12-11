@@ -1,28 +1,38 @@
 FIGURE TITLE
 ====================================
 [![DOI](https://zenodo.org/badge/DOI/YOUR_ZENODO_DOI.svg)](https://doi.org/YOUR_ZENODO_DOI)
-![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](../LICENSE)
 ![GitHub release](https://img.shields.io/github/v/release/YOUR_ORG/YOUR_REPO?logo=github)
 
 Figure X.X  From the IPCC Working Group I Contribution to the Seventh Assessment Report: Chapter X
 
-![Figure caption](<REPLACE_WITH_YOUR_IMAGE_PATH>)
-
-Example: 
-
-Figure 3.4  From the IPCC Working Group I Contribution to the Sixth Assessment Report: Chapter 3
-![Figure caption](/figure/ar6_wg1_chap3_figure3_4_surface_temp_anomaly.png?raw=true)
-
 ## Contents
 
 - [Contents](#contents)
+- [Published figure](#published-figure)
 - [Description](#description)
 - [Installation](#installation)
-- [Expected image path](#expected-image-path)
+- [Expected output path](#expected-output-path)
 - [How to cite](#how-to-cite) 
   - [Figure Citation](#figure-citation)
   - [Repository Citation](#repository-citation)
+- [License](#license)
 - [Disclaimer](#disclaimer)
+
+
+## Published figure
+
+The figure image is not stored in this repository. Once the report is published, link to the official version of the figure here:
+
+- Figure: <LINK_TO_PUBLISHED_FIGURE>
+- Chapter DOI: <CHAPTER_DOI>
+
+Published IPCC figures are subject to [IPCC copyright](https://www.ipcc.ch/copyright/).
+
+Example:
+
+- Figure: [Figure 3.4, IPCC AR6 WGI Chapter 3](https://www.ipcc.ch/report/ar6/wg1/figures/chapter-3/figure-3-4)
+- Chapter DOI: [10.1017/9781009157896.005](https://doi.org/10.1017/9781009157896.005)
 
 
 ## Description
@@ -67,9 +77,9 @@ conda activate ipcc-fig-env
 ......
 
 
-## Expected image path
+## Expected output path
 
-Provide the expected output file paths from the tool's run:
+The generated figure should not be committed. Provide the expected output file paths from the tool's run:
 
 - Include multiple paths if the figure has multiple sub-panels.
 
@@ -91,13 +101,26 @@ cffconvert --format bibtex
 ```
 
 ### Figure Citation
-If you use Figure <figure number eg 3.4> from the IPCC report included in this repository, please cite it as:
+If you use Figure <figure number eg 3.4> from the IPCC report, please cite it as:
 
 Provide a full citation of the IPCC report chapter containing the figure, according to the IPCC editorial citation rules.
 
 
+## License
+
+The code in this figure folder is released under the repository license, the Apache License 2.0 (see [`LICENSE`](../LICENSE)).
+
+The metadata and documentation in this folder (`.yml` metadata files, `README.md` files and the contents of `data/`) are released under the [Creative Commons Attribution 4.0 International (CC-BY-4.0)](https://creativecommons.org/licenses/by/4.0/) license (see [`LICENSE-METADATA`](../LICENSE-METADATA)).
+
+If the code in this folder is under a different license (e.g. it includes third-party code), add a `LICENSE` file to this folder and state the license here instead.
+
+Datasets described in the metadata keep the license set by their provider (see the `license` field in each dataset metadata file).
+
+The figure image is not part of this repository: the published IPCC figure is subject to IPCC copyright.
+
+
 ## Disclaimer
-Please note that figures in this repository may differ from those in the published version due to the editorial process. The repository contains the latest available versions prior to publication.
+Please note that figures generated with the code in this repository may differ from the published versions due to the editorial process. The repository contains the latest available versions prior to publication.
 
 
 # 🟡Checklist Before Finalizing (delete when you complete the README.md)
@@ -106,7 +129,11 @@ Please note that figures in this repository may differ from those in the publish
 
 - Correct figure number and chapter
 
-- Real image path and preview
+- Link to the published figure (once published)
+
+- No figure images committed to the repository
+
+- Example metadata files (`*_example.yml`, `*_example.csv`) deleted from `data/`
 
 - Descriptive summary in the Description section
 
@@ -115,3 +142,5 @@ Please note that figures in this repository may differ from those in the publish
 - At least one scientific source listed
 
 - Figure and repository citation are accurate
+
+- License section is correct (repository license, or a `LICENSE` file in this folder if different)

@@ -20,4 +20,4 @@ For some types of Input Data (like CMIP7), it is also used for long-term archiva
 
 ## Machine-Readable Documentation
 
-A machine readable template will be provided in the future to standardize the documentation of input data sources.
+Use `input_data.yml` to document the input data, and `cmip6_datasets.csv` to list the CMIP6 datasets used. See [`input_data_example.yml`](./input_data_example.yml) and [`cmip6_datasets_example.csv`](./cmip6_datasets_example.csv) for filled-in examples.

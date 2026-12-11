@@ -1,0 +1,33 @@
+# Input data metadata
+# Location: data/figsXX_YY_KK_HH/input_data/input_data.yml
+#
+# List every dataset shared by several figures, one entry per dataset.
+# CMIP6: use a single entry per group of datasets and list them in a CSV file
+# (one row per ESGF dataset; see cmip6_datasets.csv).
+# Columns of the CSV file (all required):
+#   instance_id  Full ESGF identifier, including the version. It already contains the model,
+#                experiment, member, table, variable and grid.
+#   doi          DOI of the model and experiment, used to cite the modelling group.
+#   license      Current license, from the CMIP6 source_id list:
+#                https://github.com/WCRP-CMIP/CMIP6_CVs/blob/main/CMIP6_source_id.json
+#                Do not copy it from the NetCDF file: several models have changed their license.
+# Delete the entries that you do not use.
+
+datasets:
+
+  # ---- Any dataset other than CMIP6 ----
+  - id: ""               # [Required] Short unique name, used in the other .yml files (e.g. hadcrut5)
+    name: ""             # [Required] Full name of the dataset
+    provider: ""         # [Required] Organisation that publishes the dataset
+    version: ""          # [Required] Version used. If there is none, write "none" and fill in access_date
+    access_date: ""      # [Required if there is no version] Date of download (YYYY-MM-DD)
+    doi_or_url: ""       # [Required] DOI (preferred) or link to the dataset
+    license: ""          # [Required] License set by the provider (SPDX identifier if possible, e.g. CC-BY-4.0)
+    description: ""      # [Recommended] What is used: variables, period, region
+    contact: ""          # [Recommended] Provider contact (team or public address, not a personal email)
+
+  # ---- CMIP6 ----
+  - id: ""               # [Required] e.g. cmip6_historical_tas
+    name: ""             # [Required] e.g. CMIP6 historical near-surface air temperature
+    dataset_list: cmip6_datasets.csv   # [Required] CSV file in this folder; gives provider, version, DOI and license
+    description: ""      # [Recommended] How the models and members were selected
