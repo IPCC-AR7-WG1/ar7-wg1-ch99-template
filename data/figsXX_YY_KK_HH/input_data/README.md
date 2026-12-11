@@ -20,4 +20,4 @@ For some types of Input Data (like CMIP7), it is also used for long-term archiva
 
 ## Machine-Readable Documentation
 
-Use `input_data.yml` to document the input data, and `cmip6_datasets.csv` to list the CMIP6 datasets used. See [`input_data_example.yml`](../../../fig99_01/data/input_data/input_data_example.yml) and [`cmip6_datasets_example.csv`](../../../fig99_01/data/input_data/cmip6_datasets_example.csv) for filled-in examples.
+Use `input_data.yml` to document the input data, and `cmip6_datasets.csv` to list the CMIP6 datasets used. See [`input_data_example.yml`](./input_data_example.yml) and [`cmip6_datasets_example.csv`](./cmip6_datasets_example.csv) for filled-in examples.

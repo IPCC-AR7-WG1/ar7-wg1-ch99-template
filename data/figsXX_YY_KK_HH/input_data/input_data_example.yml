@@ -1,0 +1,16 @@
+# EXAMPLE for guidance only (illustrative case shared by two figures): annual global mean temperature anomaly,
+# observations and three CMIP6 models. Do not edit: fill in the template instead.
+
+datasets:
+  - id: hadcrut5
+    name: HadCRUT5 analysis, global mean surface temperature anomaly
+    provider: Met Office Hadley Centre and Climatic Research Unit, University of East Anglia
+    version: 5.0.2.0
+    doi_or_url: https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.0.2.0/download.html
+    license: OGL-UK-3.0
+    description: Annual global mean, 1850-2014
+
+  - id: cmip6_historical_tas
+    name: CMIP6 historical near-surface air temperature (tas, monthly)
+    dataset_list: cmip6_datasets_example.csv
+    description: Three models, one member per model
