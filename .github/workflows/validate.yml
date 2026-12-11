@@ -1,9 +1,19 @@
-name: Validate Figure Folder Structure
+# Checks that the repository follows the structure in the IPCC-AR7-WG1 guidelines.
+#   Error   = a required item is missing or invalid: the check fails.
+#   Warning = something to review: the check does not fail.
+# Results are shown in the Actions tab. The check does not block or undo a push.
+
+name: Validate Repository Structure
 
 on:
   push:
     branches:
       - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   validate-structure:
@@ -11,75 +21,114 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
 
-      - name: Validate figure folders
-        shell: bash
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Validate structure
+        shell: python
         run: |
-          set -euo pipefail
+          import re
+          import sys
+          from pathlib import Path
 
-          echo "Validating figure folder structure..."
+          import yaml
 
-          shopt -s nullglob
-          fig_dirs=(fig*)
-          shopt -u nullglob
+          errors = 0
+          warnings = 0
 
-          if [ ${#fig_dirs[@]} -eq 0 ]; then
-            echo "No figure folders found (fig*)"
-            exit 1
-          fi
+          def error(message):
+              global errors
+              errors += 1
+              print(f"::error::{message}")
 
-          overall_fail=0
+          def warning(message):
+              global warnings
+              warnings += 1
+              print(f"::warning::{message}")
 
-          for dir in "${fig_dirs[@]}"; do
-            if [ -d "$dir" ]; then
-              echo ""
-              echo "📁 Checking folder: $dir"
-              missing=0
+          def require_file(path):
+              if not path.is_file():
+                  error(f"Missing required file: {path}")
 
-              # -----------------------------
-              # Folder name validation
-              # -----------------------------
-              # Final: figXX_YY (e.g., fig01_03)
-              # Temp:  figXX_<descriptive_name> (e.g., fig01_overview)
-              if [[ ! "$dir" =~ ^fig[0-9]{2}_[0-9]{2}$ && \
-                    ! "$dir" =~ ^fig[0-9]{2}_[a-z0-9_]+$ ]]; then
-                echo "❌ Invalid folder name: $dir"
-                missing=$((missing+1))
-              else
-                echo "✅ Folder name format passed validate"
-              fi
+          def require_dir(path):
+              if not path.is_dir():
+                  error(f"Missing required folder: {path}/")
 
-              # -----------------------------
-              # Required contents
-              # -----------------------------
-              required=("code" "data" "CITATION.cff" "README.md")
+          root = Path(".")
 
-              for item in "${required[@]}"; do
-                if [ ! -e "$dir/$item" ]; then
-                  echo "❌ Missing required item: $item"
-                  missing=$((missing+1))
-                else
-                  echo "Found: $item"
-                fi
-              done
+          # -----------------------------
+          # Repository root
+          # -----------------------------
+          for name in ["README.md", "LICENSE", "LICENSE-METADATA", "CITATION.cff", ".gitignore"]:
+              require_file(root / name)
 
-              # -----------------------------
-              # Final result for folder
-              # -----------------------------
-              if [ $missing -eq 0 ]; then
-                echo "✅ $dir passed validation"
-              else
-                echo "⚠️ $dir failed validation ($missing issue(s))"
-                overall_fail=1
-              fi
-            fi
-          done
+          env = root / "env"
+          if not any(f.is_file() and f.name != "README.md" for f in env.glob("*")):
+              error("env/ must contain at least one environment file (e.g. environment.yml, renv.lock)")
 
-          echo ""
-          if [ $overall_fail -eq 0 ]; then
-            echo "✅ Repository structure validation completed successfully"
-          else
-            echo "❌ Repository structure validation failed"
-            exit 1
-          fi
+          folders = sorted(d for d in root.iterdir() if d.is_dir() and not d.name.startswith("."))
+          fig_dirs = [d for d in folders if d.name.startswith("fig")]
+
+          for d in folders:
+              if d not in fig_dirs and d.name not in ("env", "src", "data"):
+                  warning(f"Folder not recognised, so its contents were not checked: {d}/")
+
+          if not fig_dirs:
+              warning("No figure folders found yet (figXX_YY/)")
+
+          # -----------------------------
+          # Figure folders
+          # -----------------------------
+          # Final name:     figXX_YY (e.g. fig01_03)
+          # Temporary name: figXX_<descriptive_name>, starting with a letter (e.g. fig01_overview)
+          valid_name = re.compile(r"fig\d{2}_(\d{2}|[a-z][a-z0-9_]*)")
+          images = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".eps", ".pdf", ".tif", ".tiff"}
+
+          for d in fig_dirs:
+              print(f"Checking {d}/")
+
+              if not valid_name.fullmatch(d.name):
+                  error(f"Invalid figure folder name: {d}/ (use figXX_YY or figXX_descriptive_name)")
+
+              require_file(d / "README.md")
+              require_file(d / "CITATION.cff")
+              require_dir(d / "code")
+              require_file(d / "data" / "input_data" / "input_data.yml")
+              require_file(d / "data" / "final_data" / "final_data.yml")
+
+              if (d / "figure").is_dir():
+                  warning(f"Figures should not be stored in the repository: {d / 'figure'}/")
+              for f in sorted(d.rglob("*")):
+                  if f.is_file() and f.suffix.lower() in images:
+                      warning(f"Check that this is not a chapter figure, which must not be committed: {f}")
+
+          # -----------------------------
+          # YAML syntax
+          # -----------------------------
+          yaml_files = []
+          for d in fig_dirs + [root / "data", env]:
+              for pattern in ("*.yml", "*.yaml", "CITATION.cff"):
+                  yaml_files += d.rglob(pattern)
+          if (root / "CITATION.cff").is_file():
+              yaml_files.append(root / "CITATION.cff")
+
+          for f in sorted(yaml_files):
+              try:
+                  for _ in yaml.compose_all(f.read_text(encoding="utf-8"), Loader=yaml.SafeLoader):
+                      pass
+              except (yaml.YAMLError, UnicodeDecodeError) as e:
+                  detail = " ".join(str(e).split())
+                  error(f"Invalid YAML in {f}: {detail}")
+
+          # -----------------------------
+          # Result
+          # -----------------------------
+          print(f"Result: {errors} error(s), {warnings} warning(s)")
+          sys.exit(1 if errors else 0)

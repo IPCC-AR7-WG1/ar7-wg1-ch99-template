@@ -1,0 +1,19 @@
+# Example environment (Python). Replace the packages with those your figures need,
+# and pin the versions you used (e.g. xarray=2025.1.2) so that results can be reproduced.
+#
+# Create it from the repository root:  conda env create -f env/environment.yml
+# Activate it:                         conda activate ipcc-fig-env
+
+name: ipcc-fig-env
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - xarray
+  - netcdf4
+  - matplotlib
+  - cartopy
