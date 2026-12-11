@@ -10,6 +10,7 @@ Chapter 99: chapter title
 - [Contents](#contents)
 - [Getting started](#getting-started)
 - [Figures](#figures)
+- [Automatic validation](#automatic-validation)
 - [License](#license)
 - [Disclaimer](#disclaimer)
 
@@ -30,6 +31,12 @@ Example:
 |  |  |  |
 |  |  |  |
 |  |  |  |
+
+## Automatic validation
+
+The template includes a GitHub workflow ([`.github/workflows/validate.yml`](./.github/workflows/validate.yml)) that checks the repository structure after every push to `main` and on every pull request. The result appears in the *Actions* tab. Errors indicate that a required element is missing or invalid; warnings do not cause the check to fail. The check does not block pushes.
+
+Using this workflow is **recommended**. Repositories created before it was added should copy the file from the template to the same path. Please do not modify or remove it; if a check does not suit your chapter, contact the TSU.
 
 ## License
 
