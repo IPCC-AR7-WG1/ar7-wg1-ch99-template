@@ -124,11 +124,9 @@ Provide a full citation of the IPCC report chapter containing the figure, accord
 
 ## License
 
-The code in this figure folder is released under the repository license, the Apache License 2.0 (see [`LICENSE`](../LICENSE)).
+The contents of this figure folder (code, documentation and metadata files) are released under the repository license, the Apache License 2.0 (see [`LICENSE`](../LICENSE)).
 
-The metadata and documentation in this folder (`.yml` metadata files, `README.md` files and the contents of `data/`) are released under the [Creative Commons Attribution 4.0 International (CC-BY-4.0)](https://creativecommons.org/licenses/by/4.0/) license (see [`LICENSE-METADATA`](../LICENSE-METADATA)).
-
-If the code in this folder is under a different license (e.g. it includes third-party code), add a `LICENSE` file to this folder and state the license here instead.
+If the code in this folder is under a different license (e.g. it includes third-party code), add a `LICENSE` file to this folder and state the license of the code here.
 
 Datasets described in the metadata keep the license set by their provider (see the `license` field in each dataset metadata file).
 

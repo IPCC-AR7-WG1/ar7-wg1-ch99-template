@@ -2,7 +2,6 @@ Chapter 99: chapter title
 ====================================
 [![DOI](https://zenodo.org/badge/DOI/YOUR_ZENODO_DOI.svg)](https://doi.org/YOUR_ZENODO_DOI)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
-[![Metadata license: CC BY 4.0](https://img.shields.io/badge/Metadata%20license-CC%20BY%204.0-lightgrey.svg)](./LICENSE-METADATA)
 ![GitHub release](https://img.shields.io/github/v/release/YOUR_ORG/YOUR_REPO?logo=github)
 
 ## Contents
@@ -40,18 +39,13 @@ Using this workflow is **recommended**. Repositories created before it was added
 
 ## License
 
-This repository uses two licenses:
+The contents of this repository (code, documentation and metadata files) are released under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) (see [`LICENSE`](./LICENSE)).
 
-| Content | License | File |
-|---|---|---|
-| Code (`code/`, `src/`, `env/`, `Dockerfile`) | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) | [`LICENSE`](./LICENSE) |
-| Metadata and documentation (`.yml` metadata files, `README.md` files, `data/` folders) | [Creative Commons Attribution 4.0 International (CC-BY-4.0)](https://creativecommons.org/licenses/by/4.0/) | [`LICENSE-METADATA`](./LICENSE-METADATA) |
+This license applies to all figure folders. If the code of a specific figure is under a different license (e.g. it includes third-party code), that figure folder must contain its own `LICENSE` file and state it in its README.
 
-These licenses apply to all figure folders. If the code of a specific figure is under a different license (e.g. it includes third-party code), that figure folder must contain its own `LICENSE` file and state it in its README.
+Datasets described in the metadata keep the license set by their provider, which is recorded in the `license` field of each dataset metadata file. The repository license does not apply to them.
 
-Datasets described in the metadata keep the license set by their provider, which is recorded in the `license` field of each dataset metadata file. The licenses above do not apply to them.
-
-When changing the code license, update the `LICENSE` file, the `license` field in [`CITATION.cff`](./CITATION.cff) and the license badge at the top of this README so that all three match.
+When changing the repository license, update the `LICENSE` file, the `license` field in [`CITATION.cff`](./CITATION.cff) and the license badge at the top of this README so that all three match.
 
 Figure images are not part of this repository: published IPCC figures are subject to IPCC copyright (see the README of each figure folder).
 

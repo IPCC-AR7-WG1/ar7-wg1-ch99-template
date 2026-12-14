@@ -66,7 +66,7 @@ jobs:
           # -----------------------------
           # Repository root
           # -----------------------------
-          for name in ["README.md", "LICENSE", "LICENSE-METADATA", "CITATION.cff", ".gitignore"]:
+          for name in ["README.md", "LICENSE", "CITATION.cff", ".gitignore"]:
               require_file(root / name)
 
           env = root / "env"
