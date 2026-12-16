@@ -14,8 +14,8 @@ This folder is for **documentation about input data**, NOT the data files themse
 
 Authors must submit the input data metadata of this figure through the IPCC Data Delivery Service on CEDA. Once the TSU and CEDA have completed the quality checks, the TSU will add the validated metadata file (JSON) here.
 
-## Temporary Dataset List (Optional)
+## Working Dataset List (Optional)
 
-While the code is being developed, you may keep a temporary list of the datasets used in this folder (e.g. `input_data_draft.csv`), in any format. We suggest including the name, version and DOI or link of each dataset. If several figures use the same datasets, keep the list in one figure folder and link to it from the README of the others.
+To support the development of the code, you may keep in this folder a working list of the datasets used (e.g. `input_data_draft.csv`), in any format. We suggest including the name, version and DOI or link of each dataset. If several figures use the same datasets, keep the list in the [`data/`](../../../data/) folder at the repository root instead.
 
-This list is a working aid: it does not replace the submission through CEDA, it will not be checked, and it will be removed when the validated file is added.
+This list is a working aid: it does not replace the submission through CEDA and it will not be checked. It can stay in the repository, but the validated metadata file (JSON) is the reference if there are any differences.

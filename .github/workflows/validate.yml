@@ -57,6 +57,10 @@ jobs:
               if not path.is_file():
                   error(f"Missing required file: {path}")
 
+          def require_dir(path):
+              if not path.is_dir():
+                  error(f"Missing required folder: {path}/")
+
           root = Path(".")
 
           # -----------------------------
@@ -95,6 +99,7 @@ jobs:
 
               require_file(d / "README.md")
               require_file(d / "code" / "code.yml")
+              require_dir(d / "data" / "input_data")
 
               if (d / "figure").is_dir():
                   warning(f"Figures should not be stored in the repository: {d / 'figure'}/")
@@ -113,7 +118,7 @@ jobs:
               yaml_files.append(root / "CITATION.cff")
 
           for f in sorted(yaml_files):
-              if f.stem == "input_data_draft":  # temporary dataset list: not checked
+              if f.stem == "input_data_draft":  # working dataset list: not checked
                   continue
               try:
                   for _ in yaml.compose_all(f.read_text(encoding="utf-8"), Loader=yaml.SafeLoader):
