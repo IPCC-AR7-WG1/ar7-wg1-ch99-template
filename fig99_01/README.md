@@ -21,7 +21,9 @@ Figure X.X  From the IPCC Working Group I Contribution to the Seventh Assessment
 
 ## Published figure
 
-The figure image is not stored in this repository. Once the report is published, link to the official version of the figure here:
+> **To be completed by the TSU.** Authors: leave the placeholders in this section as they are.
+
+The figure image is not stored in this repository. The official version is available here once the report is published:
 
 - Figure: <LINK_TO_PUBLISHED_FIGURE>
 - Chapter DOI: <CHAPTER_DOI>
@@ -114,9 +116,12 @@ cffconvert --format bibtex
 ```
 
 ### Figure Citation
+
+> **To be completed by the TSU.** Authors: leave the placeholders in this section as they are.
+
 If you use Figure <figure number eg 3.4> from the IPCC report, please cite it as:
 
-Provide a full citation of the IPCC report chapter containing the figure, according to the IPCC editorial citation rules.
+<FULL_CITATION_OF_THE_CHAPTER> (according to the IPCC editorial citation rules)
 
 
 ## License
@@ -140,8 +145,6 @@ Please note that figures generated with the code in this repository may differ f
 
 - Correct figure number and chapter
 
-- Link to the published figure (once published)
-
 - No figure images committed to the repository
 
 - Example metadata file (`intermediate_data_example.yml`) deleted from `data/intermediate_data/`
@@ -156,6 +159,6 @@ Please note that figures generated with the code in this repository may differ f
 
 - Code authors of this figure listed in `code/code.yml` and included in the `CITATION.cff` at the repository root
 
-- Figure and repository citation are accurate
+- Sections marked "To be completed by the TSU" left unchanged
 
 - License section is correct (repository license, or a `LICENSE` file in this folder if different)

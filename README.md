@@ -1,5 +1,6 @@
 Chapter 99: chapter title
 ====================================
+<!-- DOI badge: to be completed by the TSU after the first release. Authors: leave it as it is. -->
 [![DOI](https://zenodo.org/badge/DOI/YOUR_ZENODO_DOI.svg)](https://doi.org/YOUR_ZENODO_DOI)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
 ![GitHub release](https://img.shields.io/github/v/release/YOUR_ORG/YOUR_REPO?logo=github)
