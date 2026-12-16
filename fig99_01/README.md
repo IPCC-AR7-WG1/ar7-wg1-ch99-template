@@ -114,8 +114,6 @@ To cite the repository, use the [`CITATION.cff`](../CITATION.cff) file at the re
 cffconvert --format bibtex
 ```
 
-The [`CITATION.cff`](./CITATION.cff) file in this folder records the authorship of this figure only.
-
 ### Figure Citation
 If you use Figure <figure number eg 3.4> from the IPCC report, please cite it as:
 
@@ -155,7 +153,7 @@ Please note that figures generated with the code in this repository may differ f
 
 - Metadata files in `data/` completed
 
-- `CITATION.cff` in this folder updated
+- Code authors of this figure listed in `code/code.yml` and included in the `CITATION.cff` at the repository root
 
 - Figure and repository citation are accurate
 

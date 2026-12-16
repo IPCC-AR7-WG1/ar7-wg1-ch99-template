@@ -6,6 +6,12 @@
 
 description: "Contains scripts and tools used for data processing, modeling, and analysis."
 
+# Authors of the code of this figure (names only). Affiliations and ORCIDs are
+# recorded in the CITATION.cff at the repository root, which must include them.
+authors:
+  - "Given Name1 Surname1"
+  - "Given Name2 Surname2"
+
 scripts:
   - name: "example_figure_script.py"
     path: "..."

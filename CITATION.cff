@@ -1,7 +1,7 @@
 # Repository-level citation metadata (REQUIRED).
 # Zenodo and GitHub ("Cite this repository") read citation metadata ONLY from
-# this file at the repository root. Figure-level CITATION.cff files are kept
-# for figure authorship but are ignored when a release is archived in Zenodo.
+# this file at the repository root. The code authors of each figure are listed
+# in the code/code.yml file of its folder.
 #
 # Who edits what:
 #   - Section A: chapter team. Replace the placeholders and keep them up to date.
@@ -26,7 +26,8 @@ abstract: >-
   images and large datasets are not included; see the README of each figure
   folder for the published figure and the data sources.
 
-# Replace with the authors of the repository (one entry per person)
+# Replace with everyone who contributed to the repository: code, metadata,
+# documentation or environment (one entry per person)
 authors:
   - family-names: "Surname1"
     given-names: "Given Name1"

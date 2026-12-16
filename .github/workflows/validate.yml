@@ -57,10 +57,6 @@ jobs:
               if not path.is_file():
                   error(f"Missing required file: {path}")
 
-          def require_dir(path):
-              if not path.is_dir():
-                  error(f"Missing required folder: {path}/")
-
           root = Path(".")
 
           # -----------------------------
@@ -98,8 +94,7 @@ jobs:
                   error(f"Invalid figure folder name: {d}/ (use figXX_YY or figXX_descriptive_name)")
 
               require_file(d / "README.md")
-              require_file(d / "CITATION.cff")
-              require_dir(d / "code")
+              require_file(d / "code" / "code.yml")
               require_file(d / "data" / "input_data" / "input_data.yml")
               require_file(d / "data" / "final_data" / "final_data.yml")
 
@@ -114,7 +109,7 @@ jobs:
           # -----------------------------
           yaml_files = []
           for d in fig_dirs + [root / "data", env]:
-              for pattern in ("*.yml", "*.yaml", "CITATION.cff"):
+              for pattern in ("*.yml", "*.yaml"):
                   yaml_files += d.rglob(pattern)
           if (root / "CITATION.cff").is_file():
               yaml_files.append(root / "CITATION.cff")
