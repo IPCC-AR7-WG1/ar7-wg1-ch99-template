@@ -23,13 +23,13 @@ Describe the figures in this chapter. Mention what each figure represents.
 
 Example:
 
-| Figure Folder | Figure Title | Published figure |
-|---------------|--------------|------------------|
-| [fig99_01](./fig99_01/) | Title of fig99_01 | Link to the published figure (once published) |
-| [fig99_02](./fig99_02/) | Title of fig99_02 | Link to the published figure (once published) |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| Figure Folder | Figure Title |
+|---------------|--------------|
+| [fig99_01](./fig99_01/) | Title of fig99_01 |
+| [fig99_02](./fig99_02/) | Title of fig99_02 |
+|  |  |
+|  |  |
+|  |  |
 
 ## Automatic validation
 

@@ -1,8 +1,6 @@
 FIGURE TITLE
 ====================================
-[![DOI](https://zenodo.org/badge/DOI/YOUR_ZENODO_DOI.svg)](https://doi.org/YOUR_ZENODO_DOI)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](../LICENSE)
-![GitHub release](https://img.shields.io/github/v/release/YOUR_ORG/YOUR_REPO?logo=github)
 
 Figure X.X  From the IPCC Working Group I Contribution to the Seventh Assessment Report: Chapter X
 
@@ -138,7 +136,7 @@ Please note that figures generated with the code in this repository may differ f
 
 # 🟡Checklist Before Finalizing (delete when you complete the README.md)
 
-- Updated title and badges
+- Updated title (and license badge, if the license of this folder is different)
 
 - Correct figure number and chapter
 
