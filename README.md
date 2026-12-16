@@ -43,7 +43,7 @@ The contents of this repository (code, documentation and metadata files) are rel
 
 This license applies to all figure folders. If the code of a specific figure is under a different license (e.g. it includes third-party code), that figure folder must contain its own `LICENSE` file and state it in its README.
 
-Datasets described in the metadata keep the license set by their provider, which is recorded in the `license` field of each dataset metadata file. The repository license does not apply to them.
+Datasets described in the metadata keep the license set by their provider, which is recorded in the dataset metadata (see the `data/` folder of each figure). The repository license does not apply to them.
 
 When changing the repository license, update the `LICENSE` file, the `license` field in [`CITATION.cff`](./CITATION.cff) and the license badge at the top of this README so that all three match.
 

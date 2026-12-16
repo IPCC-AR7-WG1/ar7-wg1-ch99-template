@@ -10,14 +10,12 @@ In some instances, key datasets published under restrictive conditions can be ma
 
 ## Purpose of This Folder
 
-This folder contains **documentation about input data**, NOT the data files themselves.
+This folder is for **documentation about input data**, NOT the data files themselves. The information is used to reproduce the figure and to give credit to the data providers.
 
-Input data are scientific data sources provided by third parties used to generate figures in the assessment reports.
+Authors must submit the input data metadata of this figure through the IPCC Data Delivery Service on CEDA. Once the TSU and CEDA have completed the quality checks, the TSU will add the validated metadata file (JSON) here.
 
-This information is to be used for credit attribution to the data providers. 
+## Temporary Dataset List (Optional)
 
-For some types of Input Data (like CMIP7), it is also used for long-term archival in the IPCC Data Distribution Centre (DDC). 
+While the code is being developed, you may keep a temporary list of the datasets used in this folder (e.g. `input_data_draft.csv`), in any format. We suggest including the name, version and DOI or link of each dataset. If several figures use the same datasets, keep the list in one figure folder and link to it from the README of the others.
 
-## Machine-Readable Documentation
-
-Use `input_data.yml` to document the input data, and `cmip6_datasets.csv` to list the CMIP6 datasets used. See [`input_data_example.yml`](./input_data_example.yml) and [`cmip6_datasets_example.csv`](./cmip6_datasets_example.csv) for filled-in examples.
+This list is a working aid: it does not replace the submission through CEDA, it will not be checked, and it will be removed when the validated file is added.

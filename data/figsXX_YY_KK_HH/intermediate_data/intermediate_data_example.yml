@@ -1,10 +1,10 @@
-# EXAMPLE for guidance only (illustrative case shared by two figures; see ../input_data/input_data_example.yml).
+# EXAMPLE for guidance only (illustrative case shared by two figures).
 # Do not edit: fill in the template instead.
 
 datasets:
   - id: cmip6_tas_anomaly_by_model
     name: CMIP6 annual temperature anomaly for each model, on a common 1x1 degree grid
-    derived_from: [cmip6_historical_tas]
+    derived_from: [CMIP6 historical near-surface air temperature]
     script: src/prepare_cmip6.py
     license: CC-BY-4.0
     doi_or_url: ""       # to be added once deposited

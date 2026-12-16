@@ -27,6 +27,7 @@ The figure image is not stored in this repository. Once the report is published,
 
 - Figure: <LINK_TO_PUBLISHED_FIGURE>
 - Chapter DOI: <CHAPTER_DOI>
+- Figure and final data in the CEDA catalogue (once available): <CEDA_RECORD_LINK>
 
 Published IPCC figures are subject to [IPCC copyright](https://www.ipcc.ch/copyright/).
 
@@ -53,12 +54,12 @@ Write a clear, concise, and self-contained description of the figure:
 
 Describe the data and code used to produce the figure:
 
-- **Data:** the metadata of the datasets used are in [`data/`](./data/) (`input_data/`, `intermediate_data/` and `final_data/`).
+- **Data:** the metadata of the input and final data are submitted through the IPCC Data Delivery Service on CEDA. The TSU adds the validated input data metadata to [`data/input_data/`](./data/input_data/). Relevant intermediate data are documented in [`data/intermediate_data/`](./data/intermediate_data/).
 - **Code:** the scripts are in [`code/`](./code/). State which script to run to produce the figure.
 
 If the figure shares data or code with other figures:
 
-- **Shared data:** link to the corresponding folder in [`data/`](../data/) at the repository root, and reference the shared datasets in `data/input_data/input_data.yml` instead of duplicating their metadata.
+- **Shared intermediate data:** link to the corresponding folder in [`data/`](../data/) at the repository root instead of duplicating the metadata.
 - **Shared code:** indicate which code in [`src/`](../src/) is used, and which script in `code/` calls it with the settings of this figure.
 
 
@@ -126,7 +127,7 @@ The contents of this figure folder (code, documentation and metadata files) are 
 
 If the code in this folder is under a different license (e.g. it includes third-party code), add a `LICENSE` file to this folder and state the license of the code here.
 
-Datasets described in the metadata keep the license set by their provider (see the `license` field in each dataset metadata file).
+Datasets described in the metadata keep the license set by their provider (see the metadata in [`data/`](./data/)).
 
 The figure image is not part of this repository: the published IPCC figure is subject to IPCC copyright.
 
@@ -145,13 +146,15 @@ Please note that figures generated with the code in this repository may differ f
 
 - No figure images committed to the repository
 
-- Example metadata files (`*_example.yml`, `*_example.csv`) deleted from `data/`
+- Example metadata file (`intermediate_data_example.yml`) deleted from `data/intermediate_data/`
 
 - Descriptive summary in the Description section
 
 - Image output paths match the real output
 
-- Metadata files in `data/` completed
+- Input data, final data and their metadata submitted through CEDA
+
+- `data/intermediate_data/intermediate_data.yml` completed, or deleted if not relevant
 
 - Code authors of this figure listed in `code/code.yml` and included in the `CITATION.cff` at the repository root
 

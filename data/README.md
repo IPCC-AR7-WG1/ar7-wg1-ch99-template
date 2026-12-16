@@ -1,6 +1,8 @@
 # Chapter-level Data Folder
 
-This folder is used **only** when multiple figures share the same dataset or preprocessing workflow. In such cases, the canonical metadata are stored here to **avoid duplication**.
+This folder is used **only** when multiple figures share the same intermediate data or preprocessing workflow. In such cases, the metadata are stored here once to **avoid duplication**. If the intermediate data are used by a single figure, document them in the folder of that figure instead.
+
+The folder contains **metadata only**, not datasets, to support reproducibility.
 
 Please create a subfolder for each multi-figure case using the following naming convention:
 
@@ -9,18 +11,12 @@ Please create a subfolder for each multi-figure case using the following naming 
 - XX: chapter number
 - YY, KK, HH, etc.: figure numbers (add or remove as needed)
 
-Each subfolder must contain the following folders and metadata files:
+Each subfolder must contain an `intermediate_data/` folder with an `intermediate_data.yml` file. The README of each figure that uses these data must link to the subfolder.
 
-| Folder | Metadata files |
-|---|---|
-| `input_data/` | `input_data.yml`, and `cmip6_datasets.csv` if CMIP6 data are used |
-| `intermediate_data/` | `intermediate_data.yml` |
-| `final_data/` | `final_data.yml` |
+## Input and Final Data
 
-Figures that use shared data must reference them in their own `input_data.yml` (e.g., by dataset ID or relative path) instead of duplicating the metadata.
+Input data metadata, final data and their metadata are not documented here, even if several figures share them. Authors must submit them for each figure through the IPCC Data Delivery Service on CEDA, which is the only official submission route. See the `data/` folder of each figure.
 
-If a figure uses its own independent dataset or preprocessing, all data relevant information should be documented within each figure’s folder instead.
+## Before Publication
 
-The `data/` folder contains **shared data access instructions and provenance metadata** used in this project. This folder does **not store large datasets**, but provides structured metadata and access information to ensure reproducibility and proper attribution.
-
-Before publication, delete the example metadata files (`*_example.yml`, `*_example.csv`) from each subfolder.
+Delete the example metadata file (`intermediate_data_example.yml`) from each subfolder.

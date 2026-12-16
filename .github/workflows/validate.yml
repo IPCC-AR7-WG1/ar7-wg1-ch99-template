@@ -95,8 +95,6 @@ jobs:
 
               require_file(d / "README.md")
               require_file(d / "code" / "code.yml")
-              require_file(d / "data" / "input_data" / "input_data.yml")
-              require_file(d / "data" / "final_data" / "final_data.yml")
 
               if (d / "figure").is_dir():
                   warning(f"Figures should not be stored in the repository: {d / 'figure'}/")
@@ -115,6 +113,8 @@ jobs:
               yaml_files.append(root / "CITATION.cff")
 
           for f in sorted(yaml_files):
+              if f.stem == "input_data_draft":  # temporary dataset list: not checked
+                  continue
               try:
                   for _ in yaml.compose_all(f.read_text(encoding="utf-8"), Loader=yaml.SafeLoader):
                       pass
