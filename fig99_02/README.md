@@ -54,7 +54,7 @@ Write a clear, concise, and self-contained description of the figure:
 
 Describe the data and code used to produce the figure:
 
-- **Data:** the metadata of the input and final data are submitted through the IPCC Data Delivery Service on CEDA. The TSU adds the validated input data metadata to [`data/input_data/`](./data/input_data/). Relevant intermediate data are documented in [`data/intermediate_data/`](./data/intermediate_data/).
+- **Data:** the metadata of the input and final data are submitted through the [IPCC Data Delivery Service on CEDA](https://arrivals.ceda.ac.uk/ipcc/intro/). The TSU adds the validated input data metadata to [`data/input_data/`](./data/input_data/). Relevant intermediate data are documented in [`data/intermediate_data/`](./data/intermediate_data/).
 - **Code:** the scripts are in [`code/`](./code/). State which script to run to produce the figure.
 
 If the figure shares data or code with other figures:

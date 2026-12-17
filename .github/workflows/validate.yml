@@ -118,7 +118,7 @@ jobs:
               yaml_files.append(root / "CITATION.cff")
 
           for f in sorted(yaml_files):
-              if f.stem == "input_data_draft":  # working dataset list: not checked
+              if f.stem == "input_data_draft":  # working documentation: not checked
                   continue
               try:
                   for _ in yaml.compose_all(f.read_text(encoding="utf-8"), Loader=yaml.SafeLoader):
